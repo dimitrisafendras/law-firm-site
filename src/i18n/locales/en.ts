@@ -169,6 +169,15 @@ const en = {
   attorney1Title: 'Managing Partner',
   attorney1Bio:
     'Stylianos brings sharp transactional instinct to property and startup clients. Known for structuring complex real estate deals and guiding founders through critical funding milestones with clarity and precision.',
+  // The profile page's own, longer biography. The card keeps `attorney1Bio`.
+  attorney1BioLong: [
+    'Stylianos Vlachos is the Managing Partner of VKM Legal. His practice covers corporate and commercial law, mergers and acquisitions, commercial contracts, technology and FinTech, intellectual property and shipping.',
+    'He advises entrepreneurs, investors, family businesses and corporate groups on how their companies are structured and governed, on relations between shareholders, and on investments and reorganisations. Working with accountants and tax advisers, he designs structures that are legally sound, workable in practice and tax-efficient.',
+    'He has acted on acquisitions and investments in tourism and real estate, including transactions each worth more than €60 million. He represents investors at every stage: due diligence, acquisition structuring, debt restructuring, shareholders’ agreements, preferred equity and post-closing reorganisation. He has also represented foreign investors acquiring commercial property in Greece, including hospitality projects and investments under the Golden Visa programme. His finance background lets him read a transaction as a business deal as well as a legal one.',
+    'Commercial contracts are the core of his work: shareholders’ and joint-venture agreements, distribution and agency, franchising, commercial leases, equipment leasing, licensing, software and SaaS, and supply. For technology companies, start-ups and FinTech businesses he advises on corporate structure, funding and the contracts their product depends on.',
+    'In intellectual property he handles trademarks, copyright and licensing, with particular experience in rights to film and audiovisual works. In shipping he advises owners, charterers and maritime businesses on charterparties and commercial agreements.',
+    'LL.B., University of Nicosia. Member of the Piraeus Bar Association since 2019. Languages: Greek, English, French.',
+  ].join('\n\n'),
   attorney1Spec1: 'Corporate',
   attorney1Spec2: 'Fintech',
   attorney1Spec3: 'Venture Capital',
@@ -179,6 +188,14 @@ const en = {
   attorney2Title: 'Founding Partner',
   attorney2Bio:
     'Polytimi navigates the intersection of traditional maritime law and the digital asset frontier. Her dual expertise allows clients to move confidently through both high-seas disputes and blockchain regulation.',
+  // The profile page's own, longer biography. The card keeps `attorney2Bio`.
+  attorney2BioLong: [
+    'Polytimi Konstantakopoulou is a Founding Partner of VKM Legal, an attorney-at-law and an accredited mediator.',
+    'Her practice combines advisory work with the courtroom. She has served as legal counsel to high-growth companies, handling their commercial contracts, funding rounds, corporate governance and GDPR compliance, and advises start-ups, SMEs and private clients on corporate, commercial, civil and family law.',
+    'In real estate she has handled demanding matters arising from property investments.',
+    'She continues to appear in civil, family and criminal cases, and acts as a mediator where a dispute can be settled without trial.',
+    'Certified Data Protection Officer. LL.B., Democritus University of Thrace; MSc in Law and Economics, University of Piraeus; Master in Bioeconomy: Biotechnology and Law, International Hellenic University. Languages: Greek, English, French.',
+  ].join('\n\n'),
   attorney2Spec1: 'Maritime Law',
   attorney2Spec2: 'Cryptocurrency',
   attorney2Spec3: 'Digital Assets',
@@ -404,6 +421,14 @@ const en = {
   attorney3Title: 'Founding Partner',
   attorney3Bio:
     'Evangelos advises founders and investors at the regulatory frontier of digital assets. He structures token offerings, guides protocols through MiCA authorisation, and resolves disputes where code meets contract.',
+  // The profile page's own, longer biography. The card keeps `attorney3Bio`.
+  attorney3BioLong: [
+    'Evangelos Mastrodimas, CFA, is a Founding Partner of VKM Legal. He combines legal training with a career in investment and portfolio management.',
+    'He advises technology, FinTech and crypto-asset businesses, from service providers to platforms and exchanges, on how to structure and license their operations: which jurisdiction to choose, how to arrange holding and operating companies, what a regulator will expect in governance and substance, and how to build AML, KYC and KYB frameworks. He coordinates local counsel and regulatory advisers across jurisdictions.',
+    'His corporate work covers structuring and reorganisations, shareholder arrangements and investment transactions, with each structure assessed for its tax consequences alongside tax advisers. He drafts the contracts digital businesses run on: software and SaaS, IP licensing, platform terms, white-label, distribution and referral, data-processing, payment and custody arrangements. He also handles trademarks and IP portfolios.',
+    'On the investment side, he has supported investment professionals and clients managing portfolios with aggregate assets above USD 90 million and taken part in investment activity with annual transaction volumes in the tens of billions of US dollars, across hedge funds, listed equities, fixed income and digital assets. That background lets him read a legal structure the way an institutional investor will.',
+    'CFA Charterholder. LL.B., European University Cyprus. Languages: Greek, English.',
+  ].join('\n\n'),
   attorney3Spec1: 'Digital Assets',
   attorney3Spec2: 'AML & Licensing',
   attorney3Spec3: 'MiCA Compliance',

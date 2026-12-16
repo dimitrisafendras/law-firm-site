@@ -91,3 +91,60 @@ describe('EditableText, emptied', () => {
     expect(target.className).not.toContain('editable-text--empty');
   });
 });
+
+/**
+ * Long-form copy: the partner biographies on the profile page.
+ *
+ * The rule being pinned is the one the prop exists for. Without it, Enter
+ * saves unless the value already contains a newline, so a one-paragraph value
+ * can never be given its first paragraph break from the keyboard.
+ */
+describe('EditableText, multiline', () => {
+  beforeEach(() => {
+    canEdit.value = true;
+    value.text = 'First paragraph.\n\nSecond paragraph.';
+    saveOverride.mockClear();
+  });
+
+  it('renders one paragraph per blank-line-separated block for a visitor', () => {
+    canEdit.value = false;
+    const { container } = render(<EditableText tKey="demoKey" as="div" multiline />);
+
+    const paragraphs = container.querySelectorAll('p');
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0]).toHaveTextContent('First paragraph.');
+    expect(paragraphs[1]).toHaveTextContent('Second paragraph.');
+  });
+
+  it('renders the same paragraphs for an admin, inside the click target', () => {
+    render(<EditableText tKey="demoKey" as="div" multiline />);
+
+    expect(screen.getByRole('button').querySelectorAll('p')).toHaveLength(2);
+  });
+
+  it('lets Enter start a new line in a one-paragraph value instead of saving', async () => {
+    value.text = 'Only paragraph.';
+    const user = userEvent.setup();
+    render(<EditableText tKey="demoKey" as="div" multiline />);
+
+    await user.click(screen.getByRole('button'));
+    await user.type(screen.getByRole('textbox'), '{Enter}{Enter}Second.');
+
+    expect(saveOverride).not.toHaveBeenCalled();
+
+    await user.tab();
+
+    expect(saveOverride).toHaveBeenCalledWith('demoKey', 'en', 'Only paragraph.\n\nSecond.');
+  });
+
+  it('still saves a single-line field on Enter when the prop is absent', async () => {
+    value.text = 'Legal Counsel';
+    const user = userEvent.setup();
+    render(<EditableText tKey="demoKey" as="p" />);
+
+    await user.click(screen.getByRole('button'));
+    await user.type(screen.getByRole('textbox'), '!{Enter}');
+
+    expect(saveOverride).toHaveBeenCalledWith('demoKey', 'en', 'Legal Counsel!');
+  });
+});

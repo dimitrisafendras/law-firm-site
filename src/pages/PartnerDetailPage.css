@@ -564,6 +564,18 @@
   margin: 0;
 }
 
+/* The biography is several paragraphs now (`attorneyNBioLong`), so the element
+   is a `div` and each paragraph is a `p` inside it. One step of the spacing
+   scale between them: enough to read as a break, not enough to cost the panel
+   a line it needs before its body starts to scroll. */
+.partner-page__bio p {
+  margin: 0;
+}
+
+.partner-page__bio p + p {
+  margin-top: var(--space-4);
+}
+
 /* ─── Ledger ───────────────────────────────────────────────────────────────── */
 
 /*

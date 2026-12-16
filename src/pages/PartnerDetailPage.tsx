@@ -15,9 +15,15 @@ interface PartnerDetailPageProps {
 /**
  * One partner, at `#partner/<n>`.
  *
- * Every string is an `attorneyN*` key the team section already uses, so the
- * card and this page can never disagree about a name or a biography, and an
- * admin editing either one edits both.
+ * Every string but one is an `attorneyN*` key the team section already uses, so
+ * the card and this page can never disagree about a name, a rank or a
+ * specialism, and an admin editing either one edits both.
+ *
+ * The exception is the biography. The card holds about forty words before it
+ * outgrows the other two cards in its set, and a profile is where a reader
+ * comes for the long version: training, languages, the kind of work. So the
+ * card keeps `attorneyNBio` and this page reads `attorneyNBioLong`, several
+ * paragraphs separated by a blank line. They are edited separately on purpose.
  *
  * Same ground as the auth pages — Navbar over a `.page-ramp` main with the
  * circuit field — so it stands on the site's ground rather than beside it. No
@@ -191,7 +197,12 @@ export default function PartnerDetailPage({ partner }: PartnerDetailPageProps): 
                   Card is the material, and a scrollbar on it would drag the
                   glass's own light layers off the top of the surface. */}
               <div className="partner-page__panel-body">
-                <EditableText tKey={`attorney${n}Bio`} as="p" className="partner-page__bio" />
+                <EditableText
+                  tKey={`attorney${n}BioLong`}
+                  as="div"
+                  className="partner-page__bio"
+                  multiline
+                />
               </div>
             </Card>
 

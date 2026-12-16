@@ -24,6 +24,17 @@ interface EditableTextProps {
    * than leaving a link pointing at the old one.
    */
   elementProps?: Record<string, string | undefined>;
+  /**
+   * Long-form copy: the value is several paragraphs, separated by a blank line.
+   *
+   * Two things change. The value renders as one `<p>` per paragraph instead of
+   * as a bare string, so `as` must be a tag that may contain paragraphs (a
+   * `div`, not a `p`). And Enter always inserts a newline in the editor, where
+   * Cmd/Ctrl+Enter or leaving the field saves. Without the prop that rule
+   * only applies to a value that already contains a newline, which leaves no
+   * way to type the first paragraph break into a single-paragraph value.
+   */
+  multiline?: boolean;
 }
 
 /** Interactive tags cannot legally contain a textarea, and an anchor would
@@ -32,12 +43,28 @@ function isInteractive(tag: ElementType): boolean {
   return tag === 'a' || tag === 'button';
 }
 
+/** One `<p>` per blank-line-separated block; a single newline stays inside its
+ *  paragraph and collapses to a space like any other whitespace. */
+function renderParagraphs(value: string) {
+  return value
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph !== '')
+    .map((paragraph, index) => <p key={index}>{paragraph}</p>);
+}
+
 function autosize(el: HTMLTextAreaElement): void {
   el.style.height = 'auto';
   el.style.height = `${el.scrollHeight}px`;
 }
 
-export function EditableText({ tKey, as = 'span', className, elementProps }: EditableTextProps) {
+export function EditableText({
+  tKey,
+  as = 'span',
+  className,
+  elementProps,
+  multiline: longForm = false,
+}: EditableTextProps) {
   const { t, lang } = useTranslation();
   const { canEdit } = useEditMode();
   const { saveOverride, saving } = useContentEditor();
@@ -51,6 +78,7 @@ export function EditableText({ tKey, as = 'span', className, elementProps }: Edi
 
   const value = t(tKey);
   const Tag = as;
+  const content = longForm ? renderParagraphs(value) : value;
 
   const startEditing = useCallback(() => {
     cancelledRef.current = false;
@@ -103,12 +131,12 @@ export function EditableText({ tKey, as = 'span', className, elementProps }: Edi
   if (!canEdit) {
     return (
       <Tag className={className} {...elementProps}>
-        {value}
+        {content}
       </Tag>
     );
   }
 
-  const multiline = value.includes('\n');
+  const multiline = longForm || value.includes('\n');
 
   /*
    * An admin who clears a field would otherwise have no way to fill it again.
@@ -187,7 +215,7 @@ export function EditableText({ tKey, as = 'span', className, elementProps }: Edi
       }}
       onKeyDown={handleDisplayKeyDown}
     >
-      {isEmpty ? <span className="editable-text__placeholder">{t('editEmpty')}</span> : value}
+      {isEmpty ? <span className="editable-text__placeholder">{t('editEmpty')}</span> : content}
       {status}
     </Tag>
   );

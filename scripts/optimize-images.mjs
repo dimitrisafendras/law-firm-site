@@ -199,6 +199,7 @@ async function run() {
   await buildStatue(loadUltramarineSource, 'hero-statue-ultramarine');
   await buildSingle('partner-male', { quality: 55, effort: 6 });
   await buildSingle('partner-female', { quality: 55, effort: 6 });
+  await buildSingle('partner-vlachos', { quality: 55, effort: 6 });
 
   console.log('\n  file                         size');
   console.log('  ----------------------------------------');

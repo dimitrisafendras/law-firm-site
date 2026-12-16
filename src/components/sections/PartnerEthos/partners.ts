@@ -2,6 +2,8 @@ import partnerMaleImg from '@/assets/images/partner-male.jpg';
 import partnerFemaleImg from '@/assets/images/partner-female.jpg';
 import partnerMaleAvif from '@/assets/images/partner-male.avif';
 import partnerFemaleAvif from '@/assets/images/partner-female.avif';
+import partnerVlachosImg from '@/assets/images/partner-vlachos.jpg';
+import partnerVlachosAvif from '@/assets/images/partner-vlachos.avif';
 
 export interface Partner {
   /** 1-based, matching the `attorneyN*` translation keys. */
@@ -18,13 +20,17 @@ export interface Partner {
 }
 
 /*
- * PLACEHOLDER: no third headshot exists yet, so partner 3 reuses partner 1's
- * portrait. Two slots therefore point at the same file — when the real
- * photography arrives, both `avif`/`fallback` pairs below must be updated, not
- * just one.
+ * Partner 1 has his own portrait (`partner-vlachos`), supplied by the firm and
+ * converted to greyscale to sit with the other two.
+ *
+ * PLACEHOLDER: no third headshot exists yet, so partner 3 still wears the stock
+ * `partner-male` portrait that partner 1 used to share with him. When the real
+ * photograph arrives, only that slot changes.
  */
 export const partners: Partner[] = [
-  { n: 1, avif: partnerMaleAvif, fallback: partnerMaleImg },
+  // A square head-and-chest frame with the head near the top edge: the card's
+  // default 20% starts below the hairline, so the strip is lifted a little.
+  { n: 1, avif: partnerVlachosAvif, fallback: partnerVlachosImg, focus: { card: '6%' } },
   // Cropped hair-to-waist from a full-length frame: pinned to the top edge
   // on both surfaces so the defaults' headroom does not reappear.
   { n: 2, avif: partnerFemaleAvif, fallback: partnerFemaleImg, focus: { card: '0%', page: '0%' } },

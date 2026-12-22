@@ -14,3 +14,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Bait for scripts that fill in every field. Moved off-screen rather than
+   `display: none`, which the cruder ones check for. */
+.contact-form__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* The outcome of a submit. Empty until there is one, and then it takes no
+   space of its own beyond the form's gap. */
+.contact-form__status {
+  margin: 0;
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-leading);
+  color: var(--text);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.contact-form__status--error {
+  color: var(--error);
+}

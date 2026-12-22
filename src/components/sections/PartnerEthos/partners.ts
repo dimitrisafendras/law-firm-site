@@ -1,7 +1,7 @@
-import partnerMaleImg from '@/assets/images/partner-male.jpg';
 import partnerFemaleImg from '@/assets/images/partner-female.jpg';
-import partnerMaleAvif from '@/assets/images/partner-male.avif';
 import partnerFemaleAvif from '@/assets/images/partner-female.avif';
+import partnerMastrodimasImg from '@/assets/images/partner-mastrodimas.jpg';
+import partnerMastrodimasAvif from '@/assets/images/partner-mastrodimas.avif';
 import partnerVlachosImg from '@/assets/images/partner-vlachos.jpg';
 import partnerVlachosAvif from '@/assets/images/partner-vlachos.avif';
 
@@ -20,12 +20,13 @@ export interface Partner {
 }
 
 /*
- * Partner 1 has his own portrait (`partner-vlachos`), supplied by the firm and
- * converted to greyscale to sit with the other two.
+ * Partners 1 and 3 have their own portraits (`partner-vlachos`,
+ * `partner-mastrodimas`), supplied by the firm and converted to greyscale to
+ * sit with the third. Both are the same 1050x768 frame with the head near the
+ * top edge, so they share one card focus.
  *
- * PLACEHOLDER: no third headshot exists yet, so partner 3 still wears the stock
- * `partner-male` portrait that partner 1 used to share with him. When the real
- * photograph arrives, only that slot changes.
+ * The stock `partner-male` portrait that used to stand in for both is no
+ * longer referenced; its files are left in `assets/images`.
  */
 export const partners: Partner[] = [
   // A square head-and-chest frame with the head near the top edge: the card's
@@ -34,7 +35,12 @@ export const partners: Partner[] = [
   // Cropped hair-to-waist from a full-length frame: pinned to the top edge
   // on both surfaces so the defaults' headroom does not reappear.
   { n: 2, avif: partnerFemaleAvif, fallback: partnerFemaleImg, focus: { card: '0%', page: '0%' } },
-  { n: 3, avif: partnerMaleAvif, fallback: partnerMaleImg },
+  {
+    n: 3,
+    avif: partnerMastrodimasAvif,
+    fallback: partnerMastrodimasImg,
+    focus: { card: '6%' },
+  },
 ];
 
 /**

@@ -324,11 +324,13 @@ const en = {
   footerPrivacy: 'Privacy Policy',
   footerLinkedIn: 'LinkedIn',
   footerEmail: 'Email',
+  // The registered name of the firm, shown above the address in the footer.
+  footerLegalName: 'Vlachos Konstantakopoulou Mastrodimas Law Firm',
   // PLACEHOLDER: the firm is not yet registered. Replace both with the real
   // Athens Bar Association number and VAT number before launch.
   footerBarRegistration: 'Athens Bar Association — registration pending',
   footerVat: 'VAT number pending',
-  footerCopyright: '\u00A9 2026 VKM Legal & Advisory. All rights reserved. Athens, Greece.',
+  footerCopyright: '\u00A9 2026 VKM Legal. All rights reserved. Athens, Greece.',
 
   // ─── Design System page ──────────────────────────────────────────────────────
   designSystem: 'Design System',

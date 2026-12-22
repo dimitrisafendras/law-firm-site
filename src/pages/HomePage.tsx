@@ -162,6 +162,7 @@ export default function HomePage() {
         ]}
         meta={
           <>
+            <EditableText tKey="footerLegalName" as="span" />
             <EditableText tKey="contactAddress" as="span" />
             <EditableText tKey="footerBarRegistration" as="span" />
             <EditableText tKey="footerVat" as="span" />

@@ -316,11 +316,13 @@ const el = {
   footerPrivacy: 'Πολιτική Απορρήτου',
   footerLinkedIn: 'LinkedIn',
   footerEmail: 'Email',
+  // The registered name of the firm, shown above the address in the footer.
+  footerLegalName: 'Βλάχος Κωνσταντακοπούλου Μαστροδήμας Δικηγορική Εταιρεία',
   // PLACEHOLDER: the firm is not yet registered. Replace both with the real
   // Athens Bar Association number and VAT number before launch.
   footerBarRegistration: 'Δικηγορικός Σύλλογος Αθηνών — εκκρεμεί εγγραφή',
   footerVat: 'ΑΦΜ σε εκκρεμότητα',
-  footerCopyright: '\u00A9 2026 VKM Νομικές Υπηρεσίες. Με επιφύλαξη παντός δικαιώματος. Αθήνα, Ελλάδα.',
+  footerCopyright: '\u00A9 2026 VKM Legal. Με επιφύλαξη παντός δικαιώματος. Αθήνα, Ελλάδα.',
 
   // ─── Design System page ──────────────────────────────────────────────────────
   designSystem: 'Σύστημα Σχεδιασμού',

@@ -685,7 +685,13 @@ export default function DesignSystem() {
         {/* ContactForm */}
         <div style={showcaseBox}>
           <span style={showcaseLabel}>Contact Form</span>
-          <ContactForm onSubmit={(data) => console.log('Form submitted:', data)} />
+          {/* A showcase, so it must not write to the real contact_messages table. */}
+          <ContactForm
+            onSubmit={async (data) => {
+              console.log('Form submitted:', data);
+              return { error: null };
+            }}
+          />
         </div>
 
         {/* Footer */}

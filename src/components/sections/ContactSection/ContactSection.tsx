@@ -175,7 +175,7 @@ export function ContactSection() {
 
                 <div className="contact-section__form">
                   <EditableText tKey="contactFormLabel" as="span" className="contact-section__col-label" />
-                  <ContactForm onSubmit={(data) => console.log('Form submitted:', data)} />
+                  <ContactForm />
                 </div>
               </div>
             </div>

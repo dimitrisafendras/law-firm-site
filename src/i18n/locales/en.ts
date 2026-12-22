@@ -314,6 +314,10 @@ const en = {
   contactFormMessage: 'How can we help?',
   contactFormMessagePlaceholder: 'Briefly describe your legal matter...',
   contactFormSubmit: 'Schedule Consultation',
+  contactFormSending: 'Sending…',
+  contactFormSent: 'Thank you. We have received your message and will reply by email.',
+  contactFormError:
+    'Your message could not be sent. Please try again, or reach us directly by email or phone.',
 
   // ─── Footer ──────────────────────────────────────────────────────────────────
   footerPractice: 'Practice',

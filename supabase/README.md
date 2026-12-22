@@ -13,6 +13,7 @@ supabase/migrations/
   0003_seed_admin.sql              promote dimitris.afendras@gmail.com to admin
   0004_admin_user_management.sql   admin-wide profiles policies, last-admin guard
   0005_client_visibility.sql       client_visibility table, stamp trigger, RLS
+  0006_contact_messages.sql        contact_messages table, RLS, notification email
 ```
 
 ## Where things stand
@@ -27,6 +28,7 @@ no separate staging or dev database.
 | `0003_seed_admin.sql` | applied |
 | `0004_admin_user_management.sql` | applied |
 | `0005_client_visibility.sql` | applied |
+| `0006_contact_messages.sql` | **not applied yet** |
 
 `0004` was applied on **2026-09-25** through the SQL editor. Before that the
 admin user-management page (`#admin-users`) could only see the signed-in admin's
@@ -185,6 +187,39 @@ They use `create table if not exists`, `create or replace function`,
 before each `create trigger`, and `on conflict do nothing` / `do update` for the
 data writes. Re-running does not drop data or reset anyone's role except forcing
 `dimitris.afendras@gmail.com` back to `admin`.
+
+**0006 — contact messages.** Creates `public.contact_messages` (`name`,
+`email`, `phone`, `message`, `lang`), one row per message sent through the
+contact form. Visitors may `INSERT` those five columns and nothing else; only
+`public.is_admin()` may `SELECT` or `DELETE`. Length and shape are enforced by
+check constraints, since the form is open to the internet. A `BEFORE INSERT`
+trigger (`notify_contact_message`) queues a notification email through `pg_net`
+to the Resend API, with the visitor's address as Reply-To, and records the
+`pg_net` request id on the row. The row is the record and the email only a
+notification: no API key, a provider outage or the 30-per-hour cap all leave
+the insert successful and the message stored.
+
+Until `0006` is applied the form shows the visitor its "could not be sent"
+message, because the insert fails. Apply it before, or together with, the
+deploy that ships the form.
+
+It needs one secret in **Vault**, which is not in the SQL:
+
+```sql
+select vault.create_secret('<Resend API key>', 'resend_api_key');
+```
+
+With no other setup the email goes from Resend's shared test sender
+(`onboarding@resend.dev`) to `info@vkmlegal.gr`. Resend only delivers from that
+sender to the address the Resend account was created with, so the account must
+belong to `info@vkmlegal.gr`. To send from the firm's own domain, verify
+`vkmlegal.gr` in Resend and add a `contact_notify_from` secret, e.g.
+`VKM Legal website <website@vkmlegal.gr>`. `contact_notify_to` overrides the
+recipient the same way.
+
+To check a delivery: `select id, created_at, email_request_id from
+public.contact_messages order by created_at desc limit 5;` then look the id up
+in `net._http_response` (`status_code` 200 means Resend accepted it).
 
 ## Manual steps the repo owner must still do
 

@@ -306,6 +306,10 @@ const el = {
   contactFormMessage: 'Πώς μπορούμε να βοηθήσουμε;',
   contactFormMessagePlaceholder: 'Περιγράψτε συνοπτικά την υπόθεσή σας…',
   contactFormSubmit: 'Αίτημα Συνάντησης',
+  contactFormSending: 'Αποστολή…',
+  contactFormSent: 'Ευχαριστούμε. Λάβαμε το μήνυμά σας και θα σας απαντήσουμε με email.',
+  contactFormError:
+    'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε μαζί μας απευθείας με email ή τηλέφωνο.',
 
   // ─── Footer ──────────────────────────────────────────────────────────────────
   footerPractice: 'Τομείς',
